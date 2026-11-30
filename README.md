@@ -52,6 +52,26 @@ tree.inOrder();    // [3, 5, 7, 10, 12, 15, 18]
 tree.levelOrder(); // [10, 5, 15, 3, 7, 12, 18]
 ```
 
+A árvore que esse exemplo monta, a mesma de `src/index.js`:
+
+```text
+nível 0:            10
+                  /    \
+nível 1:         5      15
+                / \    /  \
+nível 2:       3   7  12   18
+```
+
+Árvore invertida:
+
+```text
+nível 0:            10
+                  /    \
+nível 1:        15      5
+               /  \    / \
+nível 2:      18  12  7   3
+```
+
 ## Complexidade
 
 - **Inserção e busca dependem da altura.** Numa árvore balanceada, *h* ≈ log₂ *n*, então as duas operações custam O(log *n*). Se os valores chegam ordenados, a árvore vira uma lista ligada: *h* = *n* − 1, e as duas operações passam a custar O(*n*).

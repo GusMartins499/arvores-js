@@ -1,4 +1,4 @@
-import { BinarySearchTree } from "./binary-search-tree.js";
+import { BinarySearchTree } from './binary-search-tree.js';
 
 const tree = new BinarySearchTree();
 tree.insert(10);
@@ -14,3 +14,5 @@ console.log(tree.search(20)); // false
 
 console.log(tree.inOrder()); // [3, 5, 7, 10, 12, 15, 18]
 console.log(tree.preOrder()); // [10, 5, 3, 7, 15, 12, 18]
+
+// tree.invert(tree);

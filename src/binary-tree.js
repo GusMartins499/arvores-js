@@ -5,8 +5,26 @@ export class BinaryTree {
     this.root = null;
   }
 
+  invert() {
+    if (this.root === null) return this;
+
+    const queue = [this.root];
+
+    while (queue.length > 0) {
+      const node = queue.shift();
+
+      if (node.right) queue.push(node.right);
+      if (node.left) queue.push(node.left);
+
+      [node.left, node.right] = [node.right, node.left];
+    }
+
+    return this;
+  }
+
   levelOrder() {
     if (this.root === null) return [];
+
     const result = [];
     const queue = [this.root];
 
@@ -27,6 +45,7 @@ export class BinaryTree {
     this.#postOrderRecursive(node.right, result);
     result.push(node.value);
   }
+
   // left, right, root
   postOrder() {
     const result = [];
@@ -40,6 +59,7 @@ export class BinaryTree {
     result.push(node.value);
     this.#inOrderRecursive(node.right, result);
   }
+
   // left, root, right
   inOrder() {
     const result = [];
@@ -53,6 +73,7 @@ export class BinaryTree {
     this.#preOrderRecursive(node.left, result);
     this.#preOrderRecursive(node.right, result);
   }
+
   // root, left, right
   preOrder() {
     const result = [];
@@ -71,8 +92,9 @@ export class BinaryTree {
       return this.#searchRecursive(node.right, value);
     }
   }
+
   search(value) {
-    return this.#searchRecursive(this.root, value)
+    return this.#searchRecursive(this.root, value);
   }
 
   #insertRecursive(node, value) {
@@ -92,6 +114,7 @@ export class BinaryTree {
       }
     }
   }
+
   insert(value) {
     if (this.root === null) {
       this.root = new TreeNode(value);

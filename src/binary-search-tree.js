@@ -5,6 +5,10 @@ export class BinarySearchTree {
     this.tree = new BinaryTree();
   }
 
+  invert(value) {
+    this.tree.invert(value);
+  }
+
   insert(value) {
     this.tree.insert(value);
   }
